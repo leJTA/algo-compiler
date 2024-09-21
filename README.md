@@ -14,7 +14,7 @@ $ cd algo-compiler
 $ mkdir build
 $ cd build
 $ cmake -DCMAKE_BUILD_TYPE=Release ..
-$ make
+$ cmake --build . -j
 ```
 
 ## Usage
