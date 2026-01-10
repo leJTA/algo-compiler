@@ -9,7 +9,7 @@ The algo compiler requires the `boost.spirit` library to be compiled.
 Clone Bitbucket repository and use CMake and Make to build the project.
 
 ```
-$ git clone https://bitbucket.org/le_JTA/algo-compiler/
+$ git clone https://gitlab.com/le_JTA/algo-compiler.git
 $ cd algo-compiler
 $ mkdir build
 $ cd build
