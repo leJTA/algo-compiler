@@ -51,6 +51,4 @@ add_executable(compiler
    ${HDRS}
 )
 
-target_link_libraries(compiler 
-   PUBLIC Boost::boost
-)
+target_include_directories(compiler PRIVATE ${Boost_INCLUDE_DIRS})
