@@ -12,18 +12,16 @@ Clone Bitbucket repository and use CMake and Make to build the project.
 $ git clone https://gitlab.com/le_JTA/algo-compiler.git
 $ cd algo-compiler
 $ mkdir build
-$ cd build
-$ cmake -DCMAKE_BUILD_TYPE=Release ..
-$ cmake --build . -j
+$ cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
+$ cmake --build build/release -j
 ```
 
 ## Usage
 
-Go to the location of the binary and run it passing the file path of the file that contain the code as the argument.
+Run the compiler passing the file path of the file that contain the code as the argument.
 
 ```
-$ cd bin/Release
-$ ./compiler <file_path>
+$ ./build/release/bin/compiler <file_path>
 ```
 
 ## Example
