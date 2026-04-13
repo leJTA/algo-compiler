@@ -11,9 +11,8 @@ if (NOT CMAKE_BUILD_TYPE)
    set(CMAKE_BUILD_TYPE Release)
 endif()
 
-set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}/bin/${CMAKE_BUILD_TYPE})
+set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}/bin)
 add_compile_definitions(-DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION)
-add_compile_options(-O3)
 
 set(SRCS
    ${CMAKE_SOURCE_DIR}/src/compiler.cpp
