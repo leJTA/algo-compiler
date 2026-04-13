@@ -911,6 +911,9 @@ namespace algc {
 			case ast::array_of_string_type:
 				return op_new_string_array;
 				break;
+			default:
+				__builtin_unreachable();
+				break;
 			}
 		}
 
