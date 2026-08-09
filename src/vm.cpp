@@ -449,7 +449,7 @@ namespace algc
 			std::cout << ((boost::get<bool>(x) == true) ? "True" : "False");
 		}
 		else {
-			boost::apply_visitor([](auto& arg){std::cout << arg;}, x);
+			boost::apply_visitor([](const auto& arg){std::cout << arg;}, x);
 		}
 	}
 
