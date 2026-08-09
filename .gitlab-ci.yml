@@ -6,7 +6,7 @@ stages:
 default:
   image: gcc
   before_script:
-    - apt upgrade -y
+    - apt update
     - apt install -y cmake libboost-system-dev cppcheck
 
 cmake-compile:
