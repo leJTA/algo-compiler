@@ -87,7 +87,7 @@ namespace algc {
 	class vmachine {
 	public:
 
-	  vmachine(unsigned stackSize = 4096) : stack(stackSize)
+	  explicit vmachine(unsigned stackSize = 4096) : stack(stackSize)
 	  {
 	  }
 
@@ -96,8 +96,8 @@ namespace algc {
 			return execute(code, code.begin(), stack.begin());
 	  }
 
-	  std::vector<data> const& get_stack() const { return stack; }
-	  std::vector<data>& get_stack() { return stack; }
+	//   std::vector<data> const& get_stack() const { return stack; }
+	//   std::vector<data>& get_stack() { return stack; }
 
 	private:
 
