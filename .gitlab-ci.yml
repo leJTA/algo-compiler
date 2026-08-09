@@ -1,0 +1,25 @@
+stages:
+  - build
+  - quality
+  # - deploy
+
+default:
+  image: gcc
+  before_script:
+    - apt upgrade -y
+    - apt install -y cmake libboost-system-dev cppcheck
+
+cmake-compile:
+  stage: build
+  script:
+    - mkdir build
+    - cmake -S . -B build
+    - cmake --build build -j
+  artifacts:
+    paths:
+      - build/bin/
+
+static-analysis:
+    stage: quality
+    script:
+      - cppcheck --enable=all --std=c++20 --suppress=missingIncludeSystem src
