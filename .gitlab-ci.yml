@@ -35,7 +35,7 @@ static-analysis:
         --suppress=unknownMacro
         src
 
-container-build-and-publish:
+container-publish:
   stage: deploy
   services:
     - docker:dind
