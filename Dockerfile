@@ -2,9 +2,7 @@
 FROM debian:trixie-slim AS builder
 
 # install dependencies
-RUN apt update
-RUN apt upgrade -y
-RUN apt install -y gcc build-essential cmake libboost-system-dev
+RUN apt update && apt install -y gcc build-essential cmake libboost-system-dev
 
 # copy source
 RUN mkdir -p /usr/src/algo-compiler /data
