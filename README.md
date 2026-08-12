@@ -4,7 +4,7 @@ algo-compiler is a program that compiles and executes source code written in an 
 
 ## Installation
 
-The algo compiler requires the `boost.spirit` library to be compiled.
+The algo compiler requires the [boost.spirit](https://www.boost.org/doc/libs/latest/libs/spirit/doc/html/index.html) library to be compiled.
 
 Clone Bitbucket repository and use CMake and Make to build the project.
 
