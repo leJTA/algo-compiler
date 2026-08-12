@@ -19,13 +19,10 @@ cmake-compile:
       - build/
 
 container-build:
-  image: docker:cli
+  image: quay.io/buildah/stable
   stage: build
-  services:
-    - name: docker:dind
-      alias: docker
   script:
-    - docker build -t $CI_PROJECT_NAME .
+    - buildah bud -t $CI_PROJECT_NAME .
 
 static-analysis:
     stage: quality
@@ -40,15 +37,20 @@ static-analysis:
         src
 
 container-publish:
-  image: docker:cli
+  image: quay.io/buildah/stable
   stage: deploy
+  variables:
+    STORAGE_DRIVER: vfs
+    BUILDAH_FORMAT: docker
+    BUILDAH_ISOLATION: chroot
   services:
     - name: docker:dind
       alias: docker
   rules:
     - if: $CI_COMMIT_TAG
+  before_script:
+    - buildah login -u "$CI_REGISTRY_USER" --password $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $CI_REGISTRY_IMAGE .
-    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
-    - docker push $CI_REGISTRY_IMAGE:latest
+    - buildah bud -t $CI_PROJECT_NAME .
+    - buildah push $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
+    - buildah push $CI_REGISTRY_IMAGE:latest
