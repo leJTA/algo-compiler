@@ -17,7 +17,7 @@ cmake-compile:
     - cmake --build build -j
   artifacts:
     paths:
-      - build/bin/
+      - build/
 
 static-analysis:
     stage: quality
