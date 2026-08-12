@@ -3,6 +3,11 @@ stages:
   - quality
   - deploy
 
+variables:
+  STORAGE_DRIVER: vfs
+  BUILDAH_FORMAT: docker
+  BUILDAH_ISOLATION: chroot
+
 image: gcc
 
 cmake-compile:
@@ -39,13 +44,6 @@ static-analysis:
 container-publish:
   image: quay.io/buildah/stable
   stage: deploy
-  variables:
-    STORAGE_DRIVER: vfs
-    BUILDAH_FORMAT: docker
-    BUILDAH_ISOLATION: chroot
-  services:
-    - name: docker:dind
-      alias: docker
   rules:
     - if: $CI_COMMIT_TAG
   before_script:
