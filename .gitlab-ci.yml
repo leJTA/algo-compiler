@@ -1,7 +1,7 @@
 stages:
   - build
   - quality
-  # - deploy
+  - deploy
 
 default:
   image: gcc
@@ -27,3 +27,16 @@ static-analysis:
         --suppress=missingIncludeSystem
         --suppress=unknownMacro
         src
+
+container-build-and-publish:
+  stage: deploy
+  image: docker:latest
+  services:
+    - docker:dind
+  rules:
+    - if $CI_COMMIT_TAG
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $CI_REGISTRY_IMAGE .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
+    - docker push $CI_REGISTRY_IMAGE:latest
