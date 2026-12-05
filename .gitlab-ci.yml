@@ -24,7 +24,7 @@ cmake-compile:
       - build/
 
 container-build:
-  image: quay.io/buildah/stable
+  image: quay.io/buildah/1.43.5
   stage: build
   script:
     - buildah build -t $CI_REGISTRY_IMAGE .
@@ -43,7 +43,7 @@ static-analysis:
         src
 
 container-publish:
-  image: quay.io/buildah/stable
+  image: quay.io/buildah/1.43.5
   stage: deploy
   rules:
     - if: $CI_COMMIT_TAG
